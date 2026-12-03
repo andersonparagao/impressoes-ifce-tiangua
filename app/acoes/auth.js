@@ -32,10 +32,11 @@ export async function trocarSenha(formData) {
 }
 
 export async function existeAdministrador() {
-  const { count } = await supabaseAdmin()
+  const { count, error } = await supabaseAdmin()
     .from('perfis')
     .select('id', { count: 'exact', head: true })
     .eq('papel', 'ADMINISTRADOR');
+  if (error) throw new Error('A chave secreta do Supabase foi recusada. Confira SUPABASE_SECRET_KEY no Vercel.');
   return (count || 0) > 0;
 }
 

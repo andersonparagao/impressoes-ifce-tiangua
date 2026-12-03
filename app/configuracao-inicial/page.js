@@ -5,7 +5,26 @@ import FormServidor from '@/components/FormServidor';
 export const metadata = { title: 'Configuração inicial — IFCE Impressões' };
 
 export default async function ConfiguracaoInicial() {
-  if (await existeAdministrador()) redirect('/entrar');
+  let jaExiste = false;
+  let erroConfiguracao = null;
+  try {
+    jaExiste = await existeAdministrador();
+  } catch (erro) {
+    erroConfiguracao = erro.message;
+  }
+  if (jaExiste) redirect('/entrar');
+  if (erroConfiguracao) {
+    return (
+      <div className="confirm-page container-xl">
+        <section className="content-card confirm-card">
+          <div className="danger-icon">!</div>
+          <span className="eyebrow">Configuração</span>
+          <h1>Chave secreta do Supabase</h1>
+          <p>{erroConfiguracao}</p>
+        </section>
+      </div>
+    );
+  }
   return (
     <div className="login-page">
       <section className="login-hero">
